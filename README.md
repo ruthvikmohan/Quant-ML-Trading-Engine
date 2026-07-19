@@ -34,31 +34,32 @@ To capture localized overbought/oversold momentum structural states over a lookb
 
 \[\Delta P_t = P_t - P_{t-1}\]
 
-\[RS = \frac{\text{EMA}_n(\max(\Delta P_t, 0))}{\text{EMA}_n(-\min(\Delta P_t, 0))}\]
+\[RS = rac{	ext{EMA}_n(\max(\Delta P_t, 0))}{	ext{EMA}_n(-\min(\Delta P_t, 0))}\]
 
-\[\text{RSI} = 100 - \left( \frac{100}{1 + RS} \right)\]
+\[	ext{RSI} = 100 - \left( rac{100}{1 + RS} ight)\]
 
 ### 2. Moving Average Convergence Divergence (MACD)
 To isolate mathematical trend acceleration and dynamic trend crossovers:
 
-\[\text{MACD Line} = \text{EMA}_{12}(P_t) - \text{EMA}_{26}(P_t)\]
+\[	ext{MACD Line} = 	ext{EMA}_{12}(P_t) - 	ext{EMA}_{26}(P_t)\]
 
-\[\text{Signal Line} = \text{EMA}_{9}(\text{MACD Line})\]
+\[	ext{Signal Line} = 	ext{EMA}_{9}(	ext{MACD Line})\]
 
-\[\mathbf{X}_{\text{MACD}} = \begin{cases} 1 & \text{if } \text{MACD Line} > \text{Signal Line} \\ -1 & \text{otherwise} \end{cases}\]
+\[\mathbf{X}_{	ext{MACD}} = egin{cases} 1 & 	ext{if } 	ext{MACD Line} > 	ext{Signal Line} \\ -1 & 	ext{otherwise} \end{cases}\]
 
 ### 3. Institutional Frictions & Performance Calibration
 Real-world trading strategies are heavily penalized by trading fees (C = 0.1%). Positions are mapped to \(S_t \in \{-1, 1\}\) (Short / Long). Strategy returns after fees are formulated as:
 
-\[R_{\text{raw}, t} = S_t \cdot \left( \frac{P_{t+1} - P_t}{P_t} \right)\]
+\[R_{	ext{raw}, t} = S_t \cdot \left( rac{P_{t+1} - P_t}{P_t} ight)\]
 
-\[\text{Fee}_t = \begin{cases} 0.001 & \text{if } S_t \neq S_{t-1} \\ 0 & \text{otherwise} \end{cases}\]
+\[	ext{Fee}_t = egin{cases} 0.001 & 	ext{if } S_t 
+eq S_{t-1} \\ 0 & 	ext{otherwise} \end{cases}\]
 
-\[R_{\text{strategy}, t} = R_{\text{raw}, t} - \text{Fee}_t\]
+\[R_{	ext{strategy}, t} = R_{	ext{raw}, t} - 	ext{Fee}_t\]
 
 The **Annualized Sharpe Ratio** is calculated over hourly resolution data (N = 365 × 24):
 
-\[\text{Sharpe} = \frac{\mathbb{E}[R_{\text{strategy}}]} {\sigma(R_{\text{strategy}})} \times \sqrt{N}\]
+\[	ext{Sharpe} = rac{\mathbb{E}[R_{	ext{strategy}}]} {\sigma(R_{	ext{strategy}})} 	imes \sqrt{N}\]
 
 ---
 
