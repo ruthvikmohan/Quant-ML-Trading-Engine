@@ -56,7 +56,7 @@ To isolate mathematical trend acceleration and dynamic trend crossovers:
 
 
 ### 3. Institutional Frictions & Performance Calibration
-Real-world trading strategies are heavily penalized by trading fees (C = 0.1%). Positions are mapped to \(S_t \in \{-1, 1\}\) (Short / Long). Strategy returns after fees are formulated as:
+Real-world trading strategies are heavily penalized by trading fees (C = 0.1%). Positions are mapped to $\(S_t \in \{-1, 1\}\)$ (Short / Long). Strategy returns after fees are formulated as:
 
 $\[R_{	\text{raw}, t} = S_t \cdot \left( \frac{P_{t+1} - P_t}{P_t} 
 \right)\]$
